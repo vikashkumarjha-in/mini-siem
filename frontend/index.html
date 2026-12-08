@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c08" />
+    <title>HYPERION</title>
+    <style>
+      :root,
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b0c08;
+        --panel: #11120d;
+        --line: #27271d;
+        --text: #e7e4d7;
+        --muted: #777564;
+        --surface-hover: #171810;
+        --dialog-border: #494633;
+        --dialog-backdrop: rgb(0 0 0 / 78%);
+        --report-text: #d3d0c4;
+        --stat-divider: #444335;
+        --empty-donut: #29291f;
+        --amber: #e9a43a;
+        --red: #e4554b;
+        --blue: #5794b8;
+        --green: #81a968;
+        --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f3f2ed;
+        --panel: #ffffff;
+        --line: #d7d5ca;
+        --text: #292820;
+        --muted: #706f64;
+        --surface-hover: #e9e7dd;
+        --dialog-border: #b9b6a8;
+        --dialog-backdrop: rgb(25 24 18 / 45%);
+        --report-text: #39382f;
+        --stat-divider: #c4c1b4;
+        --empty-donut: #e3e1d8;
+        --amber: #9c610a;
+        --red: #c1392f;
+        --blue: #286a91;
+        --green: #4b713c;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      button, input, select { font: inherit; }
+
+      .page {
+        width: min(1600px, 100%);
+        margin: 0 auto;
+        padding: 14px;
+      }
+
+      .topbar {
+        min-height: 70px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--line);
+        padding: 3px 0 16px;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      .prompt { color: var(--amber); }
+
+      .brand p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .header-tools strong { color: var(--text); font-weight: 600; }
+
+      .header-button,
+      .icon-button {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .header-button { min-height: 30px; padding: 0 10px; }
+      .header-button:hover, .icon-button:hover { border-color: var(--amber); color: var(--amber); }
+      .icon-button { width: 30px; height: 30px; }
+      .icon-button:disabled { opacity: 0.6; cursor: wait; }
+      .icon-button.is-refreshing { animation: refresh-spin 800ms linear infinite; }
+      .theme-toggle { font-size: 15px; line-height: 1; }
+
+      @keyframes refresh-spin { to { transform: rotate(360deg); } }
+
+      dialog {
+        width: min(620px, calc(100% - 28px));
+        max-height: min(82vh, 760px);
+        padding: 0;
+        overflow: auto;
+        border: 1px solid var(--dialog-border);
+        border-radius: 0;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+      }
+
+      dialog::backdrop { background: var(--dialog-backdrop); }
+
+      .dialog-content { padding: 18px; }
+
+      .dialog-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dialog-heading h2 {
+        margin: 0;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .dialog-heading p { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
+      .close-button { border: 0; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; }
+      .form-field { display: grid; gap: 7px; margin-top: 15px; }
+      .form-field label, .upload-label { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+      .form-field select, .file-picker {
+        min-height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--bg);
+        color: var(--text);
+        padding: 8px;
+      }
+
+      .file-picker { width: 100%; }
+      .help-text { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+      .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+      .action-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+      .action-button.primary { border-color: var(--amber); color: var(--amber); }
+      .action-button:disabled { opacity: 0.5; cursor: wait; }
+      .dialog-status { min-height: 16px; margin: 12px 0 0; color: var(--muted); font-size: 10px; white-space: pre-line; }
+      .uploaded-files { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
+      .uploaded-files li { display: flex; justify-content: space-between; gap: 12px; color: var(--text); font-size: 10px; }
+      .uploaded-files small { color: var(--muted); white-space: nowrap; }
+      .report-preview { max-height: 50vh; margin: 14px 0 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--report-text); font: 11px/1.65 var(--mono); }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 24px;
+        border: 1px solid var(--line);
+      }
+
+      .stat {
+        min-height: 94px;
+        padding: 16px;
+        border-right: 1px solid var(--line);
+      }
+
+      .stat:last-child { border-right: 0; }
+      .stat:nth-child(3) { border-left: 2px solid var(--stat-divider); }
+      .stat:nth-child(4) { border-left: 2px solid var(--amber); }
+
+      .stat-label {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stat-value {
+        display: block;
+        margin-top: 9px;
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .accent-red { color: var(--red); }
+      .accent-amber { color: var(--amber); }
+
+      .charts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 24px;
+        border: 1px solid var(--line);
+      }
+
+      .chart-panel {
+        min-width: 0;
+        min-height: 250px;
+        padding: 17px 15px 14px;
+        border-right: 1px solid var(--line);
+      }
+
+      .chart-panel:last-child { border-right: 0; }
+
+      .panel-title {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .panel-subtitle {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .chart {
+        width: 100%;
+        height: 176px;
+        margin-top: 8px;
+        overflow: visible;
+      }
+
+      .chart text {
+        fill: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .chart .grid-line { stroke: var(--line); stroke-width: 1; }
+      .chart .bar-failed { fill: var(--red); }
+      .chart .bar-notfound { fill: var(--amber); }
+
+      .analysis-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+        margin-top: 24px;
+        border: 1px solid var(--line);
+      }
+
+      .analysis-panel {
+        min-width: 0;
+        min-height: 220px;
+        padding: 17px 15px 14px;
+        border-right: 1px solid var(--line);
+      }
+
+      .analysis-panel:last-child { border-right: 0; }
+
+      .analysis-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .chart-note { color: var(--muted); font-size: 9px; white-space: nowrap; }
+
+      .evolution-chart {
+        display: block;
+        width: 100%;
+        height: 155px;
+        margin-top: 10px;
+      }
+
+      .evolution-chart text {
+        fill: var(--muted);
+        font-family: var(--mono);
+        font-size: 9px;
+      }
+
+      .evolution-chart .grid-line { stroke: var(--line); stroke-width: 1; }
+      .evolution-chart .area-high { fill: rgb(228 85 75 / 80%); }
+      .evolution-chart .area-medium { fill: rgb(233 164 58 / 78%); }
+      .evolution-chart .area-low { fill: rgb(52 119 218 / 88%); }
+      .evolution-chart .area-empty { fill: none; stroke: var(--line); stroke-width: 1; }
+
+      .analysis-legend {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .analysis-legend .legend-item { gap: 5px; }
+      .legend-high { background: var(--red); }
+      .legend-medium { background: var(--amber); }
+      .legend-low { background: #3477da; }
+
+      .mitre-layout {
+        min-height: 160px;
+        display: grid;
+        grid-template-columns: minmax(120px, 0.8fr) minmax(160px, 1.2fr);
+        align-items: center;
+        gap: 12px;
+        padding-top: 10px;
+      }
+
+      .mitre-donut {
+        width: min(132px, 100%);
+        aspect-ratio: 1;
+        justify-self: center;
+        border-radius: 50%;
+        background: conic-gradient(var(--blue) 0% 100%);
+        position: relative;
+      }
+
+      .mitre-donut::before {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border-radius: 50%;
+        background: var(--panel);
+      }
+
+      .mitre-donut-center {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 3px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .mitre-donut-center small { color: var(--muted); font-size: 9px; font-weight: 400; }
+      .technique-list { display: grid; gap: 10px; min-width: 0; }
+      .technique-item { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 7px; }
+      .technique-swatch { width: 8px; height: 8px; }
+      .technique-name { overflow: hidden; color: var(--text); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+      .technique-id { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+      .technique-count { color: var(--muted); font-size: 10px; }
+
+      .donut-area {
+        min-height: 180px;
+        display: grid;
+        place-items: center;
+        padding-top: 12px;
+      }
+
+      .donut {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: conic-gradient(var(--red) 0% 33%, var(--amber) 33% 66%, var(--blue) 66% 100%);
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+
+      .donut::before {
+        content: "";
+        position: absolute;
+        inset: 24px;
+        border-radius: 50%;
+        background: var(--panel);
+      }
+
+      .donut-total {
+        position: relative;
+        z-index: 1;
+        color: var(--text);
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+      .legend-dot { width: 8px; height: 8px; display: inline-block; }
+      .legend-high { background: var(--red); }
+      .legend-medium { background: var(--amber); }
+      .legend-low { background: var(--blue); }
+
+      .threat-log {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+      }
+
+      .log-heading {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .log-heading h2 {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .log-count { color: var(--muted); font-weight: 400; }
+      .filters { display: flex; gap: 8px; }
+
+      .filters input,
+      .filters select {
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--bg);
+        color: var(--text);
+        padding: 0 10px;
+      }
+
+      .filters input { width: 200px; }
+      .filters input::placeholder { color: var(--muted); }
+      .filters select { min-width: 120px; }
+
+      .table-scroll { overflow-x: auto; }
+
+      table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      td { font-size: 11px; }
+      tbody tr:last-child td { border-bottom: 0; }
+      tbody tr:hover { background: var(--surface-hover); }
+      .ip { color: #e9d8b5; font-weight: 600; }
+      .severity { font-weight: 700; text-transform: uppercase; }
+      .severity-high, .severity-critical { color: var(--red); }
+      .severity-medium { color: var(--amber); }
+      .severity-low { color: var(--blue); }
+      .empty-row { color: var(--muted); text-align: center; }
+      .status { color: var(--muted); font-size: 10px; }
+      @media (max-width: 800px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+        .analysis-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+        .analysis-panel:last-child { border-bottom: 0; }
+        .charts { grid-template-columns: 1fr; }
+        .chart-panel { min-height: 235px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .chart-panel:last-child { border-bottom: 0; }
+        .chart { height: 170px; }
+      }
+
+      @media (max-width: 560px) {
+        .page { padding: 10px; }
+        .topbar { flex-direction: column; }
+        .header-tools { width: 100%; justify-content: space-between; }
+        .header-tools { flex-wrap: wrap; }
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stat:nth-child(2) { border-right: 0; }
+        .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+        .stat:nth-child(4) { border-top: 1px solid var(--line); }
+        .log-heading { align-items: flex-start; flex-direction: column; }
+        .filters { width: 100%; }
+        .filters input { flex: 1; min-width: 0; }
+        .analysis-heading { flex-direction: column; }
+        .mitre-layout { grid-template-columns: 1fr 1.4fr; }
+      }
+          @keyframes row-fade-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+      .row-fadein { animation: row-fade-in 0.25s ease; }
+      @keyframes live-pulse { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
+      #live-dot i { animation: live-pulse 2s ease-in-out infinite; }
+      @keyframes flash-green { 0%,100% { color:var(--green); } 50% { color:var(--amber); } }
+      .live-flash i { animation: flash-green 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand">
+          <h1><span class="prompt">&gt;</span> HYPERION</h1>
+          <p>log correlation &amp; threat analysis</p>
+        </div>
+        <div class="header-tools">
+          <span>window: <strong>last 24h</strong></span>
+          <time id="clock"></time>
+          <span id="live-dot" style="display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--green)"><i style="width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block"></i>LIVE</span>
+          <span id="refresh-countdown" style="color:var(--muted);font-size:10px"></span>
+          <button class="header-button" id="open-upload" type="button">Upload Logs</button>
+          <button class="header-button" id="generate-report" type="button">Generate Report</button>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <span id="theme-icon-light" aria-hidden="true">☀</span>
+            <span id="theme-icon-dark" aria-hidden="true" hidden>☾</span>
+          </button>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">↻</button>
+        </div>
+      </header>
+
+      <dialog id="upload-dialog" aria-labelledby="upload-title">
+        <form class="dialog-content" id="upload-form">
+          <div class="dialog-heading">
+            <div>
+              <h2 id="upload-title">Upload Logs</h2>
+              <p>Choose log files from this device and process them into events and alerts.</p>
+            </div>
+            <button class="close-button" type="button" data-close-dialog="upload-dialog" aria-label="Close upload dialog">×</button>
+          </div>
+          <div class="form-field">
+            <label for="log-files">Log files</label>
+            <input class="file-picker" id="log-files" name="files" type="file" accept=".log,.txt" multiple required />
+            <p class="help-text">Supported upload formats: .log and .txt. You can select multiple files.</p>
+          </div>
+          <div class="form-field">
+            <label for="parser-select">Parser</label>
+            <select id="parser-select" name="parser_id">
+              <option value="">Auto-detect from log contents</option>
+            </select>
+            <p class="help-text" id="parser-help">Auto-detection selects a parser based on the log contents.</p>
+          </div>
+          <p class="dialog-status" id="upload-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="action-button" type="button" data-close-dialog="upload-dialog">Cancel</button>
+            <button class="action-button primary" id="upload-submit" type="submit">Process Logs</button>
+          </div>
+          <div class="form-field">
+            <span class="upload-label">Recently uploaded</span>
+            <ul class="uploaded-files" id="uploaded-files"><li class="help-text">Loading uploaded files…</li></ul>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="report-dialog" aria-labelledby="report-title">
+        <div class="dialog-content">
+          <div class="dialog-heading">
+            <div>
+              <h2 id="report-title">Incident Report</h2>
+              <p>Report generated from the current incidents and correlated stored events.</p>
+            </div>
+            <button class="close-button" type="button" data-close-dialog="report-dialog" aria-label="Close report dialog">×</button>
+          </div>
+          <pre class="report-preview" id="report-preview"></pre>
+          <div class="dialog-actions">
+            <button class="action-button" type="button" data-close-dialog="report-dialog">Close</button>
+            <button class="action-button primary" id="download-report" type="button">Download Report</button>
+          </div>
+        </div>
+      </dialog>
+
+      <section class="stats" aria-label="Threat overview">
+        <article class="stat">
+          <span class="stat-label">Total Events</span>
+          <strong class="stat-value" id="total-events">—</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Total Threats</span>
+          <strong class="stat-value" id="total-threats">—</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">High Severity</span>
+          <strong class="stat-value accent-red" id="high-severity">—</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Suspicious IPs</span>
+          <strong class="stat-value accent-amber" id="suspicious-ips">—</strong>
+        </article>
+      </section>
+
+      <section class="analysis-grid" aria-label="Alert analysis and MITRE ATT&CK">
+        <article class="analysis-panel">
+          <div class="analysis-heading">
+            <div>
+              <h2 class="panel-title">Alerts Level Evolution</h2>
+              <p class="panel-subtitle">alerts grouped per 60 minutes · last 24h · latest 1,000 alerts</p>
+            </div>
+            <span class="chart-note">hourly</span>
+          </div>
+          <svg class="evolution-chart" id="alert-evolution-chart" role="img" aria-label="Alert severity over the last 24 hours"></svg>
+          <div class="analysis-legend" aria-label="Alert severity legend">
+            <span class="legend-item"><i class="legend-dot legend-high"></i>high</span>
+            <span class="legend-item"><i class="legend-dot legend-medium"></i>medium</span>
+            <span class="legend-item"><i class="legend-dot legend-low"></i>low</span>
+          </div>
+        </article>
+        <article class="analysis-panel">
+          <div class="analysis-heading">
+            <div>
+              <h2 class="panel-title">MITRE ATT&amp;CK</h2>
+              <p class="panel-subtitle">mapped techniques in detected alerts</p>
+            </div>
+          </div>
+          <div class="mitre-layout">
+            <div class="mitre-donut" id="mitre-donut" role="img" aria-label="MITRE ATT&CK technique distribution">
+              <div class="mitre-donut-center"><span id="mitre-total">0</span><small>mapped alerts</small></div>
+            </div>
+            <div class="technique-list" id="technique-list"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="charts" aria-label="Threat charts">
+        <article class="chart-panel">
+          <h2 class="panel-title">Failed Logins / IP</h2>
+          <p class="panel-subtitle">auth brute-force sources</p>
+          <svg class="chart" id="failed-chart" role="img" aria-label="Failed logins by IP"></svg>
+        </article>
+        <article class="chart-panel">
+          <h2 class="panel-title">404 Errors / IP</h2>
+          <p class="panel-subtitle">recon / path scanning</p>
+          <svg class="chart" id="notfound-chart" role="img" aria-label="404 errors by IP"></svg>
+        </article>
+        <article class="chart-panel">
+          <h2 class="panel-title">Severity Mix</h2>
+          <p class="panel-subtitle">share of triaged alerts</p>
+          <div class="donut-area">
+            <div class="donut" id="severity-donut" role="img" aria-label="Alert severity distribution">
+              <span class="donut-total" id="donut-total">0</span>
+            </div>
+          </div>
+          <div class="legend" aria-label="Severity legend">
+            <span class="legend-item"><i class="legend-dot legend-high"></i>high</span>
+            <span class="legend-item"><i class="legend-dot legend-medium"></i>medium</span>
+            <span class="legend-item"><i class="legend-dot legend-low"></i>low</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="threat-log" aria-label="Threat log">
+        <div class="log-heading">
+          <h2>Threat Log <span class="log-count" id="log-count">[0]</span></h2>
+          <div class="filters">
+            <input id="search" type="search" placeholder="search ip or source..." aria-label="Search IP or source" />
+            <select id="severity-filter" aria-label="Filter by severity">
+              <option value="all" selected>all severity</option>
+              <option value="high">high</option>
+              <option value="medium">medium</option>
+              <option value="low">low</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>IP</th>
+                <th>Source</th>
+                <th>Rule</th>
+                <th>MITRE ATT&CK</th>
+                <th>Score</th>
+                <th>Severity</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="threat-rows">
+              <tr><td class="empty-row" colspan="6">Connecting to threat feed…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="status" id="feed-status" role="status" aria-live="polite" style="padding: 9px 15px;"></div>
+      </section>
+    </main>
+
+    <script>
+      const numberFormat = new Intl.NumberFormat();
+      // These globals are ALWAYS fully replaced on every refresh — never accumulated
+      let allAlerts = [];
+      let latestEvents = [];
+      let latestStats = {};
+      let sourceByIp = new Map();
+      let parsersLoaded = false;
+      let isRefreshing = false;
+      let refreshTimer = null;
+      let nextRefreshAt = null;
+      const REFRESH_INTERVAL_MS = 5000;
+
+      // ── Live countdown ticker ──────────────────────────────
+      function scheduleNextRefresh() {
+        clearTimeout(refreshTimer);
+        nextRefreshAt = Date.now() + REFRESH_INTERVAL_MS;
+        refreshTimer = setTimeout(async () => {
+          await refreshDashboard(false);
+          scheduleNextRefresh();
+        }, REFRESH_INTERVAL_MS);
+      }
+
+      // Update countdown display every half-second
+      setInterval(() => {
+        const el = document.getElementById("refresh-countdown");
+        if (!el || !nextRefreshAt) return;
+        const secs = Math.max(0, Math.ceil((nextRefreshAt - Date.now()) / 1000));
+        el.textContent = "next in " + secs + "s";
+      }, 500);
+
+      // ── Theme ──────────────────────────────────────────────
+      function applyTheme(theme) {
+        const selectedTheme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = selectedTheme;
+        const themeToggle = document.getElementById("theme-toggle");
+        const switchTo = selectedTheme === "light" ? "dark" : "light";
+        themeToggle.setAttribute("aria-label", "Switch to " + switchTo + " mode");
+        themeToggle.title = "Switch to " + switchTo + " mode";
+        document.getElementById("theme-icon-light").hidden = selectedTheme === "light";
+        document.getElementById("theme-icon-dark").hidden = selectedTheme === "dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          selectedTheme === "light" ? "#f3f2ed" : "#0b0c08";
+        localStorage.setItem("hyperion-theme", selectedTheme);
+      }
+
+      applyTheme(localStorage.getItem("hyperion-theme") || "dark");
+      document.getElementById("theme-toggle").addEventListener("click", function() {
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      });
+
+      // ── Helpers ────────────────────────────────────────────
+      function displayText(value) {
+        return value == null || value === "" ? "\u2014" : String(value);
+      }
+
+      function updateClock() {
+        var now = new Date();
+        document.getElementById("clock").textContent = now.toLocaleString(undefined, {
+          month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit"
+        });
+      }
+
+      function makeSvgElement(name, attributes) {
+        attributes = attributes || {};
+        var element = document.createElementNS("http://www.w3.org/2000/svg", name);
+        Object.keys(attributes).forEach(function(key) {
+          element.setAttribute(key, attributes[key]);
+        });
+        return element;
+      }
+
+      // ── Bar chart ──────────────────────────────────────────
+      function renderBarChart(svg, items, colorClass) {
+        var width = Math.max(svg.clientWidth, 300);
+        var height = 176;
+        var left = 32, right = width - 8, top = 14, bottom = 112;
+        var plotHeight = bottom - top;
+        var maxValue = Math.max(1, Math.max.apply(null, items.map(function(i) { return i.value; })));
+        var tickStep = Math.max(1, Math.ceil(maxValue / 4));
+        svg.replaceChildren();
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+
+        for (var tick = 0; tick <= maxValue; tick += tickStep) {
+          var y = bottom - (tick / maxValue) * plotHeight;
+          svg.append(makeSvgElement("line", { x1: left, y1: y, x2: right, y2: y, class: "grid-line" }));
+          var label = makeSvgElement("text", { x: left - 6, y: y + 3, "text-anchor": "end" });
+          label.textContent = numberFormat.format(tick);
+          svg.append(label);
+        }
+
+        if (!items.length) {
+          var noData = makeSvgElement("text", { x: (left + right) / 2, y: 65, "text-anchor": "middle" });
+          noData.textContent = "no matching events";
+          svg.append(noData);
+          return;
+        }
+
+        var slot = (right - left) / items.length;
+        var barWidth = Math.min(20, slot * 0.46);
+        items.forEach(function(item, index) {
+          var x = left + slot * index + (slot - barWidth) / 2;
+          var barHeight = (item.value / maxValue) * plotHeight;
+          svg.append(makeSvgElement("rect", {
+            x: x, y: bottom - barHeight, width: barWidth,
+            height: Math.max(barHeight, 1), class: colorClass
+          }));
+          var lbl = makeSvgElement("text", {
+            x: x + barWidth / 2, y: bottom + 16, "text-anchor": "end",
+            transform: "rotate(-34 " + (x + barWidth / 2) + " " + (bottom + 16) + ")"
+          });
+          lbl.textContent = item.label;
+          svg.append(lbl);
+        });
+      }
+
+      function groupEvents(events, predicate) {
+        var counts = new Map();
+        events.forEach(function(event) {
+          var text = [event.event_type, event.action, event.result].filter(Boolean).join(" ").toLowerCase();
+          var ip = event.source_ip;
+          if (!ip || !predicate(text)) return;
+          counts.set(ip, (counts.get(ip) || 0) + 1);
+        });
+        return Array.from(counts.entries())
+          .map(function(e) { return { label: e[0], value: e[1] }; })
+          .sort(function(a, b) { return b.value - a.value; })
+          .slice(0, 5);
+      }
+
+      // ── Severity helpers ───────────────────────────────────
+      function normalizedSeverity(alert) {
+        var level = String(alert.risk_level || alert.severity || "").toLowerCase();
+        if (level.includes("critical") || level.includes("high")) return "high";
+        if (level.includes("medium") || level.includes("moderate")) return "medium";
+        return "low";
+      }
+
+      function renderSeverity(alerts) {
+        var totals = { high: 0, medium: 0, low: 0 };
+        alerts.forEach(function(alert) { totals[normalizedSeverity(alert)]++; });
+        var sum = alerts.length;
+        document.getElementById("donut-total").textContent = numberFormat.format(sum);
+        var donut = document.getElementById("severity-donut");
+        if (!sum) {
+          donut.style.background = "conic-gradient(var(--empty-donut) 0% 100%)";
+          return;
+        }
+        var highEnd = totals.high / sum * 100;
+        var mediumEnd = highEnd + totals.medium / sum * 100;
+        donut.style.background = "conic-gradient(var(--red) 0% " + highEnd + "%, var(--amber) " + highEnd + "% " + mediumEnd + "%, var(--blue) " + mediumEnd + "% 100%)";
+      }
+
+      // ── MITRE chart ────────────────────────────────────────
+      var attackTechniques = {
+        "HV-AUTH-001": { id: "T1110", name: "Brute Force", detail: "Credential Access · sub-technique unconfirmed", color: "#3077d9" },
+        "HV-AUTH-002": { id: "T1110", name: "Brute Force", detail: "Credential Access · sub-technique unconfirmed", color: "#3077d9" },
+        "HV-WEB-001":  { id: "T1046", name: "Network Service Scanning", detail: "Discovery · web directory scan", color: "#e4554b" }
+      };
+
+      function getTechnique(alert) {
+        if (attackTechniques[alert.rule_id]) return attackTechniques[alert.rule_id];
+        var ruleName = String(alert.rule_name || "").toLowerCase();
+        if (ruleName.includes("brute") || ruleName.includes("failed login") || ruleName.includes("multiple account")) return attackTechniques["HV-AUTH-001"];
+        if (ruleName.includes("404") || ruleName.includes("web") || ruleName.includes("directory") || ruleName.includes("scan")) return attackTechniques["HV-WEB-001"];
+        return null;
+      }
+
+      function renderMitreChart(alerts) {
+        var counts = new Map();
+        var unmapped = 0;
+        alerts.forEach(function(alert) {
+          var technique = getTechnique(alert);
+          if (!technique) { unmapped++; return; }
+          var current = counts.get(technique.id) || Object.assign({}, technique, { count: 0 });
+          current.count++;
+          counts.set(technique.id, current);
+        });
+
+        var techniques = Array.from(counts.values());
+        var totalMapped = techniques.reduce(function(s, t) { return s + t.count; }, 0);
+        document.getElementById("mitre-total").textContent = numberFormat.format(totalMapped);
+        var donut = document.getElementById("mitre-donut");
+        if (!totalMapped) {
+          donut.style.background = "conic-gradient(var(--empty-donut) 0% 100%)";
+        } else {
+          var offset = 0;
+          var segments = techniques.map(function(t) {
+            var end = offset + t.count / totalMapped * 100;
+            var seg = t.color + " " + offset + "% " + end + "%";
+            offset = end;
+            return seg;
+          });
+          donut.style.background = "conic-gradient(" + segments.join(", ") + ")";
+        }
+
+        var list = document.getElementById("technique-list");
+        list.replaceChildren();
+        if (!techniques.length && !unmapped) {
+          var msg = document.createElement("p");
+          msg.className = "help-text";
+          msg.textContent = "No alert techniques detected yet.";
+          list.append(msg);
+          return;
+        }
+        techniques.forEach(function(technique) {
+          var item = document.createElement("div");
+          item.className = "technique-item";
+          var swatch = document.createElement("i");
+          swatch.className = "technique-swatch";
+          swatch.style.backgroundColor = technique.color;
+          var nameWrap = document.createElement("span");
+          nameWrap.className = "technique-name";
+          nameWrap.textContent = technique.name;
+          nameWrap.title = technique.name + " (" + technique.id + ")";
+          var id = document.createElement("small");
+          id.className = "technique-id";
+          id.textContent = technique.id + " \xB7 " + technique.detail;
+          nameWrap.append(id);
+          var count = document.createElement("strong");
+          count.className = "technique-count";
+          count.textContent = numberFormat.format(technique.count);
+          item.append(swatch, nameWrap, count);
+          list.append(item);
+        });
+        if (unmapped) {
+          var note = document.createElement("p");
+          note.className = "help-text";
+          note.textContent = numberFormat.format(unmapped) + " alert(s) not mapped to a known ATT&CK technique.";
+          list.append(note);
+        }
+      }
+
+      // ── Alert evolution chart ──────────────────────────────
+      function renderAlertEvolution(alerts) {
+        var svg = document.getElementById("alert-evolution-chart");
+        if (!svg) return;
+        var width = Math.max(svg.clientWidth, 320);
+        var height = 155, left = 35, right = width - 8, top = 10, bottom = 121;
+        var plotHeight = bottom - top;
+        var hour = 60 * 60 * 1000;
+        var now = Date.now();
+        var firstHour = Math.floor(now / hour) * hour - 23 * hour;
+        var buckets = Array.from({ length: 24 }, function(_, i) {
+          return { timestamp: firstHour + i * hour, high: 0, medium: 0, low: 0 };
+        });
+
+        try {
+        alerts.forEach(function(alert) {
+          var raw = alert.created_at || "";
+          var ts = Date.parse(String(raw).replace(" ", "T"));
+          if (!isFinite(ts) || ts < firstHour) return;
+          if (ts > now) ts = now;
+          var idx = Math.floor((ts - firstHour) / hour);
+          if (idx < 0) idx = 0;
+          if (idx > 23) idx = 23;
+          if (buckets[idx]) buckets[idx][normalizedSeverity(alert)]++;
+        });
+        } catch (e) {
+          console.error("Evolution chart error:", e);
+        }
+
+        var totals = buckets.map(function(b) { return b.high + b.medium + b.low; });
+        var maxValue = Math.max(1, Math.max.apply(null, totals));
+        var tickStep = Math.max(1, Math.ceil(maxValue / 4));
+        svg.replaceChildren();
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+
+        for (var tick = 0; tick <= maxValue; tick += tickStep) {
+          var y = bottom - tick / maxValue * plotHeight;
+          svg.append(makeSvgElement("line", { x1: left, y1: y, x2: right, y2: y, class: "grid-line" }));
+          var lbl = makeSvgElement("text", { x: left - 6, y: y + 3, "text-anchor": "end" });
+          lbl.textContent = numberFormat.format(tick);
+          svg.append(lbl);
+        }
+
+        var xAt = function(i) { return left + i / (buckets.length - 1) * (right - left); };
+        var yAt = function(v) { return bottom - v / maxValue * plotHeight; };
+        var series = [
+          { key: "low", className: "area-low" },
+          { key: "medium", className: "area-medium" },
+          { key: "high", className: "area-high" }
+        ];
+        var accumulated = buckets.map(function() { return 0; });
+        series.forEach(function(s) {
+          var lower = accumulated.slice();
+          var upper = buckets.map(function(b, i) { return lower[i] + b[s.key]; });
+          var topPath = upper.map(function(v, i) { return (i ? "L" : "M") + xAt(i) + "," + yAt(v); }).join(" ");
+          var bottomPath = lower.slice().map(function(v, i) { return { v: v, i: i }; })
+            .reverse().map(function(p) { return "L" + xAt(p.i) + "," + yAt(p.v); }).join(" ");
+          svg.append(makeSvgElement("path", { d: topPath + " " + bottomPath + " Z", class: s.className }));
+          accumulated = upper;
+        });
+
+        [0, 6, 12, 18, 23].forEach(function(i) {
+          var lbl = makeSvgElement("text", {
+            x: xAt(i), y: 145,
+            "text-anchor": i === 0 ? "start" : i === 23 ? "end" : "middle"
+          });
+          lbl.textContent = new Date(buckets[i].timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          svg.append(lbl);
+        });
+
+        var total = totals.reduce(function(s, v) { return s + v; }, 0);
+        svg.setAttribute("aria-label", "Alert severity by hour in the last 24 hours. " + numberFormat.format(total) + " alerts in range.");
+
+        if (total === 0) {
+          var nodata = makeSvgElement("text", {
+            x: width / 2, y: height / 2,
+            "text-anchor": "middle",
+            fill: "var(--muted)",
+            "font-size": "11px",
+            "font-family": "var(--mono)"
+          });
+          nodata.textContent = "No alert data yet — trigger an attack to see evolution.";
+          svg.append(nodata);
+        }
+      }
+
+      // ── Threat rows — ALWAYS fully replaced, never merged ──
+      function renderThreatRows() {
+        var query = document.getElementById("search").value.trim().toLowerCase();
+        var severityFilter = document.getElementById("severity-filter").value;
+        var filtered = allAlerts.filter(function(alert) {
+          var severity = normalizedSeverity(alert);
+          var source = alert.source || sourceByIp.get(alert.source_ip) || "";
+          var searchText = [alert.source_ip, source, alert.rule_name, alert.description].join(" ").toLowerCase();
+          return (severityFilter === "all" || severity === severityFilter) && searchText.includes(query);
+        });
+        var tbody = document.getElementById("threat-rows");
+        document.getElementById("log-count").textContent = "[" + filtered.length + "]";
+
+        // Full replace — never accumulate
+        tbody.replaceChildren();
+
+        if (!filtered.length) {
+          var row = tbody.insertRow();
+          var cell = row.insertCell();
+          cell.colSpan = 7;
+          cell.className = "empty-row";
+          cell.textContent = allAlerts.length
+            ? "No threats match the selected filters."
+            : "No threat alerts have been recorded.";
+          return;
+        }
+
+        filtered.forEach(function(alert) {
+          var row = tbody.insertRow();
+          row.classList.add("row-fadein");
+          var level = normalizedSeverity(alert);
+          var technique = getTechnique(alert);
+          var mitreText = technique ? (technique.id + " — " + technique.name) : "—";
+          var values = [
+            [displayText(alert.source_ip), "ip"],
+            [displayText(alert.source || sourceByIp.get(alert.source_ip)), ""],
+            [displayText(alert.rule_name), ""],
+            [mitreText, "mitre-cell"],
+            [Number(alert.risk_score || 0).toLocaleString(undefined, { maximumFractionDigits: 1 }), ""],
+            [displayText(alert.risk_level || alert.severity || "low"), "severity severity-" + level],
+            [displayText(alert.description || alert.status), ""]
+          ];
+          values.forEach(function(pair) {
+            var cell = row.insertCell();
+            cell.textContent = pair[0];
+            if (pair[1]) cell.className = pair[1];
+            if (pair[0].length > 90) cell.title = pair[0];
+          });
+        });
+      }
+
+      // ── Fetch helper ───────────────────────────────────────
+      async function fetchJson(url) {
+        var response = await fetch("http://localhost:8001" + url, { cache: "no-store" });
+        if (!response.ok) throw new Error(url + " returned HTTP " + response.status);
+        return response.json();
+      }
+
+      async function responseError(response) {
+        try {
+          var body = await response.json();
+          return body.detail || body.message || "Request failed with HTTP " + response.status;
+        } catch (e) {
+          return "Request failed with HTTP " + response.status;
+        }
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      // ── Upload dialog helpers ──────────────────────────────
+      async function loadParserOptions() {
+        if (parsersLoaded) return;
+        var select = document.getElementById("parser-select");
+        var help = document.getElementById("parser-help");
+        var parserData = await fetchJson("/api/parsers");
+        Object.entries(parserData.parsers || {}).forEach(function(entry) {
+          var id = entry[0], parser = entry[1];
+          var option = document.createElement("option");
+          option.value = id;
+          option.textContent = parser.name;
+          option.dataset.sample = parser.sample || "";
+          option.dataset.extensions = (parser.extensions || []).join(", ");
+          select.append(option);
+        });
+        parsersLoaded = true;
+        select.addEventListener("change", function() {
+          var selected = select.selectedOptions[0];
+          help.textContent = selected.value
+            ? "Supported extensions: " + (selected.dataset.extensions || "varies") + ". Example: " + (selected.dataset.sample || "No example available.")
+            : "Auto-detection selects a parser based on the log contents.";
+        });
+      }
+
+      async function loadUploadedFiles() {
+        var list = document.getElementById("uploaded-files");
+        list.replaceChildren();
+        try {
+          var data = await fetchJson("/api/logs/uploads");
+          var files = (data.files || []).slice(0, 5);
+          if (!files.length) {
+            var li = document.createElement("li");
+            li.className = "help-text";
+            li.textContent = "No uploaded files yet.";
+            list.append(li);
+            return;
+          }
+          files.forEach(function(file) {
+            var li = document.createElement("li");
+            var name = document.createElement("span");
+            name.textContent = file.filename;
+            var size = document.createElement("small");
+            size.textContent = formatBytes(file.size_bytes || 0);
+            li.append(name, size);
+            list.append(li);
+          });
+        } catch (error) {
+          var li = document.createElement("li");
+          li.className = "help-text";
+          li.textContent = "Unable to load uploaded files: " + error.message;
+          list.append(li);
+        }
+      }
+
+      // ── Incident report ────────────────────────────────────
+      function createIncidentReport(alert) {
+        var relatedEvents = latestEvents.filter(function(e) {
+          return alert.source_ip && e.source_ip === alert.source_ip;
+        });
+        var severity = displayText(alert.risk_level || alert.severity || "Unknown");
+        var riskScore = Number(alert.risk_score || 0);
+        var priority = normalizedSeverity(alert);
+        var recommendations = priority === "high"
+          ? [
+              "Validate the alert against authentication, endpoint, and network telemetry.",
+              "Review activity associated with the source IP and affected host or account.",
+              "If activity is confirmed malicious, contain the source and follow the incident response process."
+            ]
+          : priority === "medium"
+            ? [
+                "Review the correlated activity and confirm whether it matches expected behavior.",
+                "Check for related alerts or repeated events from the same source.",
+                "Escalate and contain if additional indicators support malicious activity."
+              ]
+            : [
+                "Review the alert context and confirm whether the activity is expected.",
+                "Monitor for recurrence or additional related indicators."
+              ];
+
+        var lines = [
+          "HYPERION VELOCE \u2014 INCIDENT REPORT",
+          "=".repeat(48),
+          "Generated: " + new Date().toLocaleString(),
+          "",
+          "INCIDENT SUMMARY",
+          "-".repeat(48),
+          "Alert ID: " + displayText(alert.alert_id),
+          "Rule: " + displayText(alert.rule_name),
+          "Rule ID: " + displayText(alert.rule_id),
+          "Source IP: " + displayText(alert.source_ip),
+          "Source: " + displayText(alert.source || sourceByIp.get(alert.source_ip)),
+          "Severity: " + severity,
+          "Risk score: " + riskScore.toFixed(1),
+          "Status: " + displayText(alert.status),
+          "Detected at: " + displayText(alert.created_at),
+          "Description: " + displayText(alert.description),
+          "",
+          "CORRELATED EVENT EVIDENCE",
+          "-".repeat(48),
+          "Matching stored events: " + relatedEvents.length,
+          "Correlation key: exact source IP match.",
+          "Scope note: event evidence is limited to the latest 1,000 records returned by the dashboard API."
+        ];
+
+        if (!relatedEvents.length) {
+          lines.push("No stored events with the same source IP were found in the records retrieved.");
+        } else {
+          relatedEvents.forEach(function(event, idx) {
+            lines.push(
+              "",
+              "Event " + (idx + 1),
+              "  Timestamp: " + displayText(event.timestamp),
+              "  Host: " + displayText(event.host),
+              "  Username: " + displayText(event.username),
+              "  Event type: " + displayText(event.event_type),
+              "  Action: " + displayText(event.action),
+              "  Result: " + displayText(event.result),
+              "  Log source: " + displayText(event.source)
+            );
+          });
+        }
+
+        lines.push("", "ANALYST FOLLOW-UP", "-".repeat(48));
+        recommendations.forEach(function(r) { lines.push(r); });
+        lines.push(
+          "",
+          "REPORT LIMITATIONS",
+          "-".repeat(48),
+          "This report summarizes stored alert and event fields; it does not independently confirm malicious activity.",
+          "Recommendations are triage guidance and should be validated against your organization's incident response procedures."
+        );
+        return lines.join("\n");
+      }
+
+      var activeReport = { text: "", filename: "incident-report.txt" };
+
+      function openDashboardReport() {
+        var totals = { high: 0, medium: 0, low: 0 };
+        allAlerts.forEach(function(a) { totals[normalizedSeverity(a)]++; });
+        var sections = [
+          "HYPERION VELOCE \u2014 INCIDENT SUMMARY REPORT",
+          "=".repeat(48),
+          "Generated: " + new Date().toLocaleString(),
+          "",
+          "DASHBOARD SUMMARY",
+          "-".repeat(48),
+          "Total events: " + numberFormat.format(latestStats.total_events || 0),
+          "Total incidents: " + numberFormat.format(allAlerts.length),
+          "High severity: " + numberFormat.format(totals.high),
+          "Medium severity: " + numberFormat.format(totals.medium),
+          "Low severity: " + numberFormat.format(totals.low),
+          "",
+          "INCIDENT DETAILS",
+          "=".repeat(48),
+          allAlerts.length
+            ? allAlerts.map(createIncidentReport).join("\n\n" + "=".repeat(48) + "\n\n")
+            : "No incidents are currently recorded. Upload and process logs to generate incident findings."
+        ];
+        activeReport = {
+          text: sections.join("\n"),
+          filename: "hyperion-incident-report-" + new Date().toISOString().slice(0, 10) + ".txt"
+        };
+        document.getElementById("report-preview").textContent = activeReport.text;
+        document.getElementById("report-dialog").showModal();
+      }
+
+      // ── Upload files ───────────────────────────────────────
+      async function uploadSelectedFiles(event) {
+        event.preventDefault();
+        var input = document.getElementById("log-files");
+        var parserId = document.getElementById("parser-select").value;
+        var status = document.getElementById("upload-status");
+        var submit = document.getElementById("upload-submit");
+        var files = Array.from(input.files);
+        if (!files.length) {
+          status.textContent = "Select at least one .log or .txt file.";
+          return;
+        }
+
+        submit.disabled = true;
+        status.textContent = "Clearing previous logs for fresh analysis...";
+        try {
+          await fetch("http://localhost:8001/api/reset", { method: "POST", cache: "no-store" });
+        } catch (resetErr) {
+          console.warn("Reset before upload failed:", resetErr);
+        }
+        var results = [];
+        for (var i = 0; i < files.length; i++) {
+          var file = files[i];
+          status.textContent = "Processing " + (i + 1) + " of " + files.length + ": " + file.name;
+          var form = new FormData();
+          form.append("file", file);
+          if (parserId) form.append("parser_id", parserId);
+          try {
+            var response = await fetch("http://localhost:8001/api/logs/upload", { method: "POST", body: form });
+            if (!response.ok) throw new Error(await responseError(response));
+            var result = await response.json();
+            results.push(file.name + ": " + result.message + " " + result.events_parsed + " events, " + result.alerts_generated + " alerts.");
+          } catch (error) {
+            results.push(file.name + ": FAILED \u2014 " + error.message);
+          }
+        }
+        submit.disabled = false;
+        await Promise.all([loadUploadedFiles(), refreshDashboard(false)]);
+        var hasFailures = results.some(function(r) { return r.includes("FAILED"); });
+        if (!hasFailures) {
+          document.getElementById("upload-dialog").close();
+          document.getElementById("upload-form").reset();
+          document.getElementById("feed-status").textContent = "Upload complete: " + results.join(" ");
+        } else {
+          status.textContent = results.join("\n");
+        }
+      }
+
+      // ── Event listeners ────────────────────────────────────
+      document.getElementById("open-upload").addEventListener("click", async function() {
+        document.getElementById("upload-status").textContent = "";
+        document.getElementById("upload-dialog").showModal();
+        try {
+          await Promise.all([loadParserOptions(), loadUploadedFiles()]);
+        } catch (error) {
+          document.getElementById("upload-status").textContent = "Unable to load parser options: " + error.message;
+        }
+      });
+      document.getElementById("upload-form").addEventListener("submit", uploadSelectedFiles);
+      document.getElementById("generate-report").addEventListener("click", openDashboardReport);
+      document.getElementById("download-report").addEventListener("click", function() {
+        var blob = new Blob([activeReport.text], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = activeReport.filename;
+        link.click();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      });
+      document.querySelectorAll("[data-close-dialog]").forEach(function(button) {
+        button.addEventListener("click", function() {
+          document.getElementById(button.dataset.closeDialog).close();
+        });
+      });
+
+      // ── Core refresh — always replaces, never accumulates ──
+      async function refreshDashboard(manual) {
+        if (manual === undefined) manual = false;
+        if (isRefreshing) return;
+        isRefreshing = true;
+
+        var status = document.getElementById("feed-status");
+        var refreshButton = document.getElementById("refresh-button");
+        refreshButton.disabled = true;
+        refreshButton.classList.add("is-refreshing");
+        if (manual) status.textContent = "Refreshing dashboard\u2026";
+
+        try {
+          // Fetch fresh snapshots — globals are REPLACED, not merged
+          var [stats, alertData, eventData] = await Promise.all([
+            fetchJson("/api/stats"),
+            fetchJson("/api/alerts?limit=1000"),
+            fetchJson("/api/events?limit=1000")
+          ]);
+
+          latestStats   = stats;
+          allAlerts     = alertData.alerts  || [];   // full replace
+          latestEvents  = eventData.events  || [];   // full replace
+
+          // Rebuild lookup from scratch
+          sourceByIp = new Map();
+          latestEvents.forEach(function(e) {
+            if (e.source_ip && e.source && !sourceByIp.has(e.source_ip))
+              sourceByIp.set(e.source_ip, e.source);
+          });
+
+          var suspiciousIps = new Set(allAlerts.map(function(a) { return a.source_ip; }).filter(Boolean));
+          var highSeverity  = Number(stats.critical_alerts || 0) + Number(stats.high_alerts || 0);
+
+          document.getElementById("total-events").textContent   = numberFormat.format(stats.total_events || 0);
+          document.getElementById("total-threats").textContent  = numberFormat.format(stats.total_alerts || 0);
+          document.getElementById("high-severity").textContent  = numberFormat.format(highSeverity);
+          document.getElementById("suspicious-ips").textContent = numberFormat.format(suspiciousIps.size);
+
+          renderBarChart(document.getElementById("failed-chart"),
+            groupEvents(latestEvents, function(t) { return /fail|invalid|denied|brute/.test(t); }), "bar-failed");
+          renderBarChart(document.getElementById("notfound-chart"),
+            groupEvents(latestEvents, function(t) { return /404|not found/.test(t); }), "bar-notfound");
+          renderSeverity(allAlerts);
+          renderAlertEvolution(allAlerts);
+          renderMitreChart(allAlerts);
+          renderThreatRows();
+
+          var now = new Date();
+          status.textContent = "Updated " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+          // Pulse the live dot
+          var dot = document.getElementById("live-dot");
+          if (dot) {
+            dot.classList.remove("live-flash");
+            void dot.offsetWidth;
+            dot.classList.add("live-flash");
+          }
+        } catch (error) {
+          console.error("Dashboard refresh failed:", error);
+          status.textContent = "Unable to update: " + error.message;
+        } finally {
+          isRefreshing = false;
+          refreshButton.disabled = false;
+          refreshButton.classList.remove("is-refreshing");
+        }
+        updateClock();
+      }
+
+      document.getElementById("search").addEventListener("input", renderThreatRows);
+      document.getElementById("severity-filter").addEventListener("change", renderThreatRows);
+      document.getElementById("refresh-button").addEventListener("click", async function() {
+        clearTimeout(refreshTimer);
+        nextRefreshAt = null;
+        var btn = document.getElementById("refresh-button");
+        btn.disabled = true;
+        btn.classList.add("is-refreshing");
+        var feedStatus = document.getElementById("feed-status");
+        if (feedStatus) feedStatus.textContent = "Clearing previous logs and refreshing...";
+        try {
+          await fetch("http://localhost:8001/api/reset", { method: "POST", cache: "no-store" });
+        } catch (e) {
+          console.warn("Reset error:", e);
+        }
+        await refreshDashboard(true);
+        if (feedStatus) feedStatus.textContent = "Dashboard reset. Ready for new logs.";
+        scheduleNextRefresh();
+      });
+      window.addEventListener("resize", function() {
+        renderBarChart(document.getElementById("failed-chart"),
+          groupEvents(latestEvents, function(t) { return /fail|invalid|denied|brute/.test(t); }), "bar-failed");
+        renderBarChart(document.getElementById("notfound-chart"),
+          groupEvents(latestEvents, function(t) { return /404|not found/.test(t); }), "bar-notfound");
+        renderAlertEvolution(allAlerts);
+      });
+
+      // Pause auto-refresh when tab is hidden to save resources
+      document.addEventListener("visibilitychange", function() {
+        if (document.hidden) {
+          clearTimeout(refreshTimer);
+        } else {
+          refreshDashboard(false).then(scheduleNextRefresh);
+        }
+      });
+
+
+
+      // Kick off
+      updateClock();
+      refreshDashboard(false).then(scheduleNextRefresh);
+    </script>
+
+  </body>
+</html>
