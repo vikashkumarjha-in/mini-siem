@@ -1,18 +1,41 @@
-# Hyperion Veloce | Mini-SIEM
+<div align="center">
 
-### Security Information and Event Management | Log Analysis & Threat Detection Platform
+  # Hyperion Veloce | Mini-SIEM
+  ### Security Information and Event Management · Log Analysis & Threat Detection Platform
 
-<p align="center">
-  <strong>A lightweight SIEM platform for centralized security log ingestion, event analysis, threat detection, correlation, and risk-based alert monitoring.</strong>
-</p>
+  <p>
+    <strong>A lightweight SIEM platform for centralized security log ingestion, event analysis, threat detection, correlation, and risk-based alert monitoring.</strong>
+  </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange" />
-  <img src="https://img.shields.io/badge/Project-Academic%20%7C%20Development-blue" />
-</p>
+  <!-- Tech Stack Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+    <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+    <img src="https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="Frontend" />
+    <img src="https://img.shields.io/badge/Chart.js-Analytics-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js" />
+  </p>
+
+  <!-- Security & Status Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/Domain-Cybersecurity%20%7C%20SOC-0D1117?style=flat-square&logo=shield&logoColor=white" alt="Cybersecurity" />
+    <img src="https://img.shields.io/badge/MITRE%20ATT%26CK-Mapped-B91C1C?style=flat-square" alt="MITRE ATT&CK Mapped" />
+    <img src="https://img.shields.io/badge/Testing-Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="Pytest" />
+    <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Kali%20%7C%20Windows-2F363D?style=flat-square&logo=linux&logoColor=white" alt="Cross Platform" />
+    <img src="https://img.shields.io/badge/Status-Active%20Development-2EA44F?style=flat-square" alt="Active Development" />
+  </p>
+
+  <!-- Quick Navigation Links -->
+  <p>
+    <a href="#1-project-overview">Overview</a> •
+    <a href="#3-system-architecture">Architecture</a> •
+    <a href="#5-threat-detection-capabilities">Detection</a> •
+    <a href="#9-quick-start-installation--sample-run">Quick Start</a> •
+    <a href="#screenshots--live-capture">Screenshots</a> •
+    <a href="https://github.com/vikashkumarjha-in/mini-siem">Repository</a>
+  </p>
+
+</div>
 
 ---
 ## 1. Project Overview
