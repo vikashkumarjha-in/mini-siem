@@ -1,0 +1,1170 @@
+HYPERION VELOCE — INCIDENT SUMMARY REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+DASHBOARD SUMMARY
+------------------------------------------------
+Total events: 2,723,200
+Total incidents: 35
+High severity: 14
+Medium severity: 7
+Low severity: 14
+
+SIMULATION OUTPUTS
+------------------------------------------------
+
+Scenario: Authentication-heavy simulation
+Total events: 279,755
+Threat alerts: 5
+Severity mix: high=3, medium=1, low=1
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-01-001
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.0.36
+Source: auth_service
+Severity: medium
+Risk score: 6.6
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 6,747 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 6,747 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-01-002
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.70
+Source: auth_service
+Severity: low
+Risk score: 5.3
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 6,658 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 6,658 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-01-003
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.66
+Source: auth_service
+Severity: high
+Risk score: 8.3
+Status: Monitoring
+Detected at: 11/13/2026 10:40:00 PM
+Description: 15,877 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 15,877 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-01-004
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.22
+Source: web_access
+Severity: high
+Risk score: 9.6
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,343 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,343 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-01-005
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.182
+Source: network
+Severity: high
+Risk score: 9.9
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 6,755 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 6,755 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+
+Scenario: Web reconnaissance simulation
+Total events: 141,630
+Threat alerts: 5
+Severity mix: high=2, medium=0, low=3
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-02-001
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.209
+Source: web_access
+Severity: low
+Risk score: 5.2
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 23,978 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 23,978 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-02-002
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.72
+Source: web_access
+Severity: high
+Risk score: 8.1
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 16,674 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 16,674 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-02-003
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.97
+Source: web_access
+Severity: high
+Risk score: 9.8
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 9,674 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 9,674 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-02-004
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.59
+Source: auth_service
+Severity: low
+Risk score: 5.7
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 7,457 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 7,457 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-02-005
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.27
+Source: network
+Severity: low
+Risk score: 4.4
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 8,957 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 8,957 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+
+Scenario: Endpoint and malware simulation
+Total events: 449,656
+Threat alerts: 5
+Severity mix: high=2, medium=1, low=2
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-03-001
+Rule: Privilege Escalation Detected
+Rule ID: HV-PRIV-001
+Source IP: 192.168.1.202
+Source: endpoint
+Severity: high
+Risk score: 9.2
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,905 endpoint events linked to privilege or process changes.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,905 endpoint events linked to privilege or process changes.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-03-002
+Rule: Privilege Escalation Detected
+Rule ID: HV-PRIV-001
+Source IP: 192.168.1.37
+Source: endpoint
+Severity: low
+Risk score: 5.4
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 3,299 endpoint events linked to privilege or process changes.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 3,299 endpoint events linked to privilege or process changes.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-03-003
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.107
+Source: auth_service
+Severity: low
+Risk score: 5.2
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,350 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,350 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-03-004
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.1.205
+Source: web_access
+Severity: medium
+Risk score: 7.7
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 20,536 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 20,536 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-03-005
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.1.186
+Source: network
+Severity: high
+Risk score: 9.6
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 10,353 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 10,353 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+
+Scenario: Network enforcement simulation
+Total events: 603,439
+Threat alerts: 5
+Severity mix: high=3, medium=0, low=2
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-04-001
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.1.33
+Source: network
+Severity: high
+Risk score: 8.9
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 3,860 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 3,860 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-04-002
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.168
+Source: network
+Severity: low
+Risk score: 5.0
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 6,555 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 6,555 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-04-003
+Rule: Suspicious DNS Resolution
+Rule ID: HV-DNS-001
+Source IP: 192.168.0.224
+Source: dns_service
+Severity: low
+Risk score: 4.9
+Status: Monitoring
+Detected at: 11/13/2026 10:40:00 PM
+Description: 4,187 DNS queries with unusual answers or NXDOMAIN results.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 4,187 DNS queries with unusual answers or NXDOMAIN results.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-04-004
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.236
+Source: web_access
+Severity: high
+Risk score: 8.6
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 13,613 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 13,613 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-04-005
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.0.43
+Source: auth_service
+Severity: high
+Risk score: 8.9
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 5,667 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 5,667 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+
+Scenario: Mixed multi-vector simulation
+Total events: 891,723
+Threat alerts: 7
+Severity mix: high=1, medium=2, low=4
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-001
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.0.111
+Source: auth_service
+Severity: high
+Risk score: 9.8
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,428 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,428 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-002
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.0.102
+Source: web_access
+Severity: low
+Risk score: 4.7
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 5,935 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 5,935 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-003
+Rule: Privilege Escalation Detected
+Rule ID: HV-PRIV-001
+Source IP: 192.168.1.100
+Source: endpoint
+Severity: low
+Risk score: 5.2
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 3,713 endpoint events linked to privilege or process changes.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 3,713 endpoint events linked to privilege or process changes.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-004
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.157
+Source: network
+Severity: low
+Risk score: 4.5
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 5,647 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 5,647 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-005
+Rule: Suspicious DNS Resolution
+Rule ID: HV-DNS-001
+Source IP: 192.168.0.152
+Source: dns_service
+Severity: medium
+Risk score: 6.6
+Status: Investigating
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,840 DNS queries with unusual answers or NXDOMAIN results.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,840 DNS queries with unusual answers or NXDOMAIN results.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-006
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.0.183
+Source: auth_service
+Severity: medium
+Risk score: 7.6
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 7,100 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 7,100 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-05-007
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.1.216
+Source: web_access
+Severity: low
+Risk score: 4.5
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 3,036 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 3,036 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+
+Scenario: Critical high-volume simulation
+Total events: 356,997
+Threat alerts: 8
+Severity mix: high=3, medium=3, low=2
+
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-001
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.230
+Source: auth_service
+Severity: high
+Risk score: 9.0
+Status: Monitoring
+Detected at: 11/13/2026 10:40:00 PM
+Description: 6,265 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 6,265 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-002
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.1.148
+Source: web_access
+Severity: low
+Risk score: 4.2
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 16,857 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 16,857 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-003
+Rule: Privilege Escalation Detected
+Rule ID: HV-PRIV-001
+Source IP: 192.168.1.98
+Source: endpoint
+Severity: high
+Risk score: 9.4
+Status: Open
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,918 endpoint events linked to privilege or process changes.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,918 endpoint events linked to privilege or process changes.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-004
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.119
+Source: network
+Severity: medium
+Risk score: 6.9
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,747 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,747 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-005
+Rule: Repeated Failed Login Attempts
+Rule ID: HV-AUTH-001
+Source IP: 192.168.1.41
+Source: auth_service
+Severity: medium
+Risk score: 7.8
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 11,814 authentication failures and invalid-user attempts.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 11,814 authentication failures and invalid-user attempts.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-006
+Rule: Web Directory Scan Detected
+Rule ID: HV-WEB-001
+Source IP: 192.168.1.28
+Source: web_access
+Severity: low
+Risk score: 5.4
+Status: Resolved
+Detected at: 11/13/2026 10:40:00 PM
+Description: 16,445 HTTP 403/404 responses across application paths.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 16,445 HTTP 403/404 responses across application paths.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-007
+Rule: Privilege Escalation Detected
+Rule ID: HV-PRIV-001
+Source IP: 192.168.1.200
+Source: endpoint
+Severity: medium
+Risk score: 6.5
+Status: Monitoring
+Detected at: 11/13/2026 10:40:00 PM
+Description: 1,651 endpoint events linked to privilege or process changes.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 1,651 endpoint events linked to privilege or process changes.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
+HYPERION VELOCE — INCIDENT REPORT
+================================================
+Generated: 11/13/2026, 10:46:00 PM
+
+INCIDENT SUMMARY
+------------------------------------------------
+Alert ID: SIM-06-008
+Rule: Firewall Deny Burst
+Rule ID: HV-NET-001
+Source IP: 192.168.0.83
+Source: network
+Severity: high
+Risk score: 8.6
+Status: Monitoring
+Detected at: 11/13/2026 10:40:00 PM
+Description: 3,996 denied connections across monitored ports.
+
+CORRELATED EVENT EVIDENCE
+------------------------------------------------
+Matching stored events: 3,996 denied connections across monitored ports.
+Correlation key: exact source IP match.
+Scope note: simulation output; values are randomized for frontend demonstration.
+
+ANALYST FOLLOW-UP
+------------------------------------------------
+Validate the alert against authentication, endpoint, network, and application telemetry.
+Review activity associated with the source IP and affected host or account.
+Contain and escalate if supporting indicators confirm malicious activity.
+
+REPORT LIMITATIONS
+------------------------------------------------
+This report uses randomized simulation values and does not independently confirm malicious activity.
