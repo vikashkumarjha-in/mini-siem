@@ -211,33 +211,12 @@ Risk scores are calculated using the available evidence factors rather than assi
 ---
 ## 7. Technology Stack
 
-### Backend
-- Python
-- FastAPI
-- Uvicorn
-- SQLite
-- Pydantic
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
-
-### Security Engineering
-- Security Log Analysis
-- Authentication Monitoring
-- Rule-Based Threat Detection
-- Event Correlation
-- Risk Scoring
-- SOC Monitoring Concepts
-
-### Development and Testing
-- Git
-- GitHub
-- Pytest
-- Linux / Kali Linux
-- Windows Development Environment
+| Layer / Domain | Technologies & Practices | Role in Hyperion Veloce |
+|---|---|---|
+| **Backend** | Python, FastAPI, Uvicorn, SQLite, Pydantic | API services, request/schema validation, log ingestion pipeline, and persistent event/alert storage |
+| **Frontend** | HTML5, CSS3, JavaScript, Chart.js | Monitoring dashboard, alert tables, MITRE ATT&CK visuals, and live telemetry charts |
+| **Security Engineering** | Security Log Analysis, Authentication Monitoring, Rule-Based Threat Detection, Event Correlation, Risk Scoring, SOC Monitoring Concepts | Multi-source parsing, brute-force/404 detection, IP-based correlation, and 0–10 risk classification |
+| **Development & Testing** | Git, GitHub, Pytest, Linux / Kali Linux, Windows Development Environment | Version control, collaborative PR workflows, automated detector/risk tests, and dual-OS verification |
 ---
 ## 8. Project Directory Structure
 
