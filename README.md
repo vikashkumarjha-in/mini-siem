@@ -27,7 +27,7 @@
 
   <!-- Quick Navigation Links -->
   <p>
-    <a href="#2-live-demo">Demo</a> •
+    <a href="#live-demo">Demo</a> •
     <a href="#1-project-overview">Overview</a> •
     <a href="#3-system-architecture">Architecture</a> •
     <a href="#5-threat-detection-capabilities">Detection</a> •
@@ -39,6 +39,15 @@
 </div>
 
 ---
+## Live Demo
+Watch Hyperion Veloce ingest SSH/Apache logs, detect `BRUTE_FORCE` and `WEB_404_SCAN` activity, and update risk scores in real time:
+
+
+https://github.com/user-attachments/assets/15d8452f-00df-4cbe-b1c9-001e3ef23279
+
+
+---
+
 ## 1. Project Overview
 
 **Hyperion Veloce** is a Python-based Mini-SIEM (Security Information and Event Management) platform for parsing authentication and security logs, detecting suspicious login and network patterns, correlating events, assigning risk scores to potential attacks, and serving results through a lightweight FastAPI dashboard API.
