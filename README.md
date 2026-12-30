@@ -27,6 +27,7 @@
 
   <!-- Quick Navigation Links -->
   <p>
+    <a href="#2-live-demo">Demo</a> •
     <a href="#1-project-overview">Overview</a> •
     <a href="#3-system-architecture">Architecture</a> •
     <a href="#5-threat-detection-capabilities">Detection</a> •
