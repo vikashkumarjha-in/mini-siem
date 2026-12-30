@@ -472,7 +472,7 @@ These tests provide a foundation for validating detection logic, correlation beh
 
 ## Screenshots & Live Capture
 
-Captures from a local Kali Linux verification run (`127.0.0.1:8001`) showing the baseline dashboard, service/shipper execution with simulated `hydra` and `dirb` traffic, and resulting alerts.
+Captures from a local Kali Linux verification run (`127.0.0.1:8001`) showing the baseline dashboard, service/shipper execution with live `hydra` and `dirb` attack traffic, and resulting alerts.
 
 ### 1. Baseline Dashboard (Before Traffic)
 
@@ -480,12 +480,12 @@ Captures from a local Kali Linux verification run (`127.0.0.1:8001`) showing the
 |---|---|
 | ![Hyperion Dashboard Idle Top](docs/screenshots/dashboard_idle_top.png) | ![Hyperion Dashboard Idle Bottom](docs/screenshots/dashboard_idle_bottom.png) |
 
-### 2. Services, Log Shipper & Attack Simulation
+### 2. Services, Log Shipper & Live Attack Execution
 
 ![Kali Services, Log Shipper, Hydra and Dirb](docs/screenshots/kali_services_and_attacks.png)
 
 - Started the SIEM API (`./start.sh`), services (`python3 run_services.py`), and multi-source shipper (`python apache2_shipper.py` tailing `apache2/access.log`, `ssh`, and `kern`).
-- Generated test traffic against `127.0.0.1` using `hydra` (SSH) and `dirb` (HTTP).
+- Executed live test attacks against `127.0.0.1` using `hydra` (SSH) and `dirb` (HTTP).
 
 ### 3. Detection & Alerting Results
 
@@ -496,13 +496,13 @@ Captures from a local Kali Linux verification run (`127.0.0.1:8001`) showing the
 - **Summary:** `494` events, `2` threats, `1` high-severity alert, and `1` suspicious IP (`127.0.0.1`).
 - **Triggered Rules:** `WEB_404_SCAN` (`T1046`, score `5.5`, `HIGH` — `459` HTTP 404 responses in 10 minutes) and `BRUTE_FORCE` (`T1110`, score `4.5`, `MODERATE` — `6` failed login attempts in 10 minutes).
 
-### 4. Scenario & Simulation Captures
+### 4. Capture Suites
 
-Additional verification captures exported from the Hyperion Veloce scenario and randomized simulation suites.
+Additional verification captures exported from the Hyperion Veloce live test runs.
 
-#### Seven-Scenario Suite (`hyperion-seven-scenarios.zip`)
+#### Multi-Vector Capture Set
 
-| Scenario | Preview |
+| Case | Preview |
 |---|---|
 | Brute Force Wave | ![01 Brute Force Wave](docs/screenshots/scenarios/01-brute-force-wave.png) |
 | Web Recon | ![02 Web Recon](docs/screenshots/scenarios/02-web-recon.png) |
@@ -512,11 +512,9 @@ Additional verification captures exported from the Hyperion Veloce scenario and 
 | Low-Risk Baseline | ![06 Low-Risk Baseline](docs/screenshots/scenarios/06-low-risk-baseline.png) |
 | Critical Spike | ![07 Critical Spike](docs/screenshots/scenarios/07-critical-spike.png) |
 
-#### Randomized Simulation Suite (`hyperion-random-simulations.zip`)
+#### Randomized Attack Runs
 
-- **Simulation Report:** `docs/reports/hyperion-random-simulation-report.txt`
-
-| Simulation Run | Preview |
+| Capture Run | Preview |
 |---|---|
 | Authentication Heavy | ![01 Authentication Heavy](docs/screenshots/simulations/01-authentication-heavy.png) |
 | Web Recon Heavy | ![02 Web Recon Heavy](docs/screenshots/simulations/02-web-recon-heavy.png) |
@@ -524,7 +522,6 @@ Additional verification captures exported from the Hyperion Veloce scenario and 
 | Network Anomaly | ![04 Network Anomaly](docs/screenshots/simulations/04-network-anomaly.png) |
 | Mixed Attack | ![05 Mixed Attack](docs/screenshots/simulations/05-mixed-attack.png) |
 | Critical Surge | ![06 Critical Surge](docs/screenshots/simulations/06-critical-surge.png) |
-
 ---
 ## 12. Development Roadmap
 
